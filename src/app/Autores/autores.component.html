@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>Autores</h2>
+
+  <div *ngIf="erro" class="alert alert-danger">{{ erro }}</div>
+  <div *ngIf="carregando">Carregando autores...</div>
+
+  <table class="table table-striped" *ngIf="autores.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Documento</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let autor of autores">
+        <td>{{ autor.id }}</td>
+        <td>{{ autor.nome }}</td>
+        <td>{{ autor.documentoPessoal }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editar(autor)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="excluir(autor.id)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="mt-4">{{ autorEdit.id ? 'Editar Autor' : 'Novo Autor' }}</h3>
+  <form (ngSubmit)="salvar()" #form="ngForm">
+    <div class="mb-3">
+      <label>Nome</label>
+      <input type="text" class="form-control" [(ngModel)]="autorEdit.nome" name="nome" required />
+    </div>
+    <div class="mb-3">
+      <label>Documento</label>
+      <input type="text" class="form-control" [(ngModel)]="autorEdit.documentoPessoal" name="documentoPessoal" required />
+    </div>
+    <button type="submit" class="btn btn-success">{{ autorEdit.id ? 'Atualizar' : 'Salvar' }}</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="novo()">Cancelar</button>
+  </form>
+</div>

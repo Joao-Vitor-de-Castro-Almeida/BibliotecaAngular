@@ -1,0 +1,89 @@
+<div class="container">
+  <h2>Livros</h2>
+
+  <div *ngIf="erro" class="alert alert-danger">{{ erro }}</div>
+  <div *ngIf="carregando">Carregando livros...</div>
+
+  <table class="table table-striped" *ngIf="livros.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>ISBN</th>
+        <th>Páginas</th>
+        <th>Valor</th>
+        <th>Autor</th>
+        <th>Editora</th>
+        <th>Status</th>
+        <th>Conservação</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let livro of livros">
+        <td>{{ livro.idLivro }}</td>
+        <td>{{ livro.titulo }}</td>
+        <td>{{ livro.isbn }}</td>
+        <td>{{ livro.numeroPaginas }}</td>
+        <td>{{ livro.valorCompra }}</td>
+        <td>{{ livro.autor?.nome }}</td>
+        <td>{{ livro.editora?.razaoSocial }}</td>
+        <td>{{ getStatusLabel(livro.status) }}</td>
+        <td>{{ getConservacaoLabel(livro.conservacao) }}</td>
+        <td>
+          <button class="btn btn-sm btn-primary me-2" (click)="editar(livro)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="excluir(livro.idLivro!)">Excluir</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="mt-4">{{ livroEdit.idLivro ? 'Editar Livro' : 'Novo Livro' }}</h3>
+  <form (ngSubmit)="salvar()" #form="ngForm">
+    <div class="mb-3">
+      <label>Título</label>
+      <input type="text" class="form-control" [(ngModel)]="livroEdit.titulo" name="titulo" required>
+    </div>
+    <div class="mb-3">
+      <label>ISBN</label>
+      <input type="text" class="form-control" [(ngModel)]="livroEdit.isbn" name="isbn" required>
+    </div>
+    <div class="mb-3">
+      <label>Número de páginas</label>
+      <input type="number" class="form-control" [(ngModel)]="livroEdit.numeroPaginas" name="numeroPaginas" required>
+    </div>
+    <div class="mb-3">
+      <label>Valor</label>
+      <input type="number" class="form-control" [(ngModel)]="livroEdit.valorCompra" name="valorCompra" required>
+    </div>
+    <div class="mb-3">
+      <label>Autor</label>
+      <select class="form-select" [(ngModel)]="livroEdit.autor" name="autor" required>
+        <option [ngValue]="undefined">Selecione</option>
+        <option *ngFor="let a of autores" [ngValue]="a">{{ a.nome }}</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Editora</label>
+      <select class="form-select" [(ngModel)]="livroEdit.editora" name="editora" required>
+        <option [ngValue]="undefined">Selecione</option>
+        <option *ngFor="let e of editoras" [ngValue]="e">{{ e.razaoSocial }}</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Status</label>
+      <select class="form-select" [(ngModel)]="livroEdit.status" name="status">
+        <option *ngFor="let s of getStatusKeys()" [value]="s">{{ getStatusLabel(s) }}</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label>Conservação</label>
+      <select class="form-select" [(ngModel)]="livroEdit.conservacao" name="conservacao">
+        <option *ngFor="let c of getConservacaoKeys()" [value]="c">{{ getConservacaoLabel(c) }}</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">{{ livroEdit.idLivro ? 'Atualizar' : 'Salvar' }}</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="novo()">Cancelar</button>
+  </form>
+</div>

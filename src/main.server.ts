@@ -1,7 +1,13 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { App } from './app/app';
-import { config } from './app/app.config.server';
+import { AppComponent } from './app/app.component';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { routes } from './app/app.routes';
 
-const bootstrap = () => bootstrapApplication(App, config);
-
-export default bootstrap;
+export const bootstrapServer = () => 
+  bootstrapApplication(AppComponent, {
+    providers: [
+      provideHttpClient(),
+      provideRouter(routes)
+    ]
+  });
